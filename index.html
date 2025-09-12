@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Padala Harika Vani | Portfolio</title>
+<style>
+  :root {
+    --primary-violet: #6C63FF;
+    --primary-teal: #00BFA6;
+    --secondary-pink: #FF6584;
+    --secondary-orange: #FF914D;
+    --bg-light: #ffffff;
+    --bg-dark: #121212;
+    --text-light: #222222;
+    --text-dark: #e5e5e5;
+    --card-light: #f5f5f5;
+    --card-dark: #2C2C2C;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+  body { font-family: Arial, sans-serif; background: var(--bg-light); color: var(--text-light); transition:0.3s; line-height:1.6; }
+  body.dark-mode { background: var(--bg-dark); color: var(--text-dark); }
+
+  header { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; padding:20px 50px; background: var(--primary-violet); color:white; z-index:1000; box-shadow:0 6px 15px rgba(0,0,0,0.15);}
+  nav a { margin:0 15px; color:white; text-decoration:none; font-weight:bold; transition:0.3s;}
+  nav a:hover { color: var(--secondary-pink); transform: scale(1.1);}
+  .toggle-btn { background:none; border:2px solid white; color:white; padding:8px 14px; border-radius:8px; cursor:pointer;}
+
+  /* Rainbow PHV */
+  .phv-logo {
+    font-weight: bold;
+    font-size: 1.5rem;
+    background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow 8s linear infinite;
+  }
+  @keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .name-gradient {
+    background: linear-gradient(90deg, #6C63FF, #FF6584);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .container { padding:60px 40px; max-width:1200px; margin:auto; }
+  section { margin-bottom:80px; padding:30px; border-radius:20px; background: rgba(245,245,245,0.9); box-shadow:0 10px 20px rgba(0,0,0,0.05); transition:0.3s;}
+  body.dark-mode section { background: var(--card-dark); box-shadow:none; }
+  h1,h2,h3,h4 { color: var(--primary-violet); margin-bottom:20px; }
+  body.dark-mode h1,h2,h3,h4 { color: var(--primary-teal); }
+
+  /* Subheading violet */
+  .subheading { font-size:1.6rem; font-weight:bold; color: var(--primary-violet); margin-bottom:20px; }
+
+  /* About Section */
+  .about { display:flex; align-items:center; justify-content:space-between; gap:50px; flex-wrap:wrap; margin-bottom:40px; }
+  .about-text { flex:2; font-size:1.1rem; order:2; }
+  .profile-pic { flex:1; width:220px; height:220px; border-radius:50%; border:5px solid var(--primary-violet); object-fit:cover; order:1; }
+  .socials { margin-top:20px; display:flex; gap:25px; }
+  .socials a { text-decoration:none; color: var(--primary-teal); font-weight:bold; display:flex; align-items:center; gap:10px; transition:0.3s; font-size:1.1rem; }
+  .socials a:hover { color: var(--secondary-pink); transform:scale(1.1);}
+
+  /* Cards & Grids */
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; margin-top:20px; }
+  .card { background: var(--card-light); padding:25px; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,0.1); transition:0.3s; font-size:1rem; position:relative; }
+  body.dark-mode .card { background: var(--card-dark); box-shadow:0 4px 10px rgba(0,0,0,0.3);}
+  .card:hover { transform:translateY(-8px) scale(1.02); box-shadow:0 12px 30px rgba(0,0,0,0.2);}
+  .card a { display:inline-block; margin-top:15px; padding:8px 14px; background: var(--primary-violet); color:white; border-radius:10px; text-decoration:none; transition:0.3s; }
+  .card a:hover { background: var(--secondary-orange); transform: scale(1.05);}
+
+  /* Timeline */
+  .timeline { border-left:4px solid var(--primary-violet); padding-left:35px; position:relative; margin-top:20px; }
+  .timeline-item { margin-bottom:40px; position:relative; }
+  .timeline-item::before { content:''; position:absolute; left:-14px; top:5px; width:18px; height:18px; background: var(--primary-violet); border-radius:50%; transition:0.3s;}
+  .timeline-content { background: var(--card-light); padding:20px; border-radius:14px; transition:0.3s; }
+  body.dark-mode .timeline-content { background: var(--card-dark);}
+  .timeline-content h3 { display:flex; align-items:center; gap:12px; margin-bottom:10px; font-size:1.2rem; }
+  .timeline-content a { display:inline-block; margin-top:10px; padding:6px 12px; background: var(--primary-teal); color:white; border-radius:8px; text-decoration:none; font-size:0.95rem; transition:0.3s; }
+  .timeline-content a:hover { background: var(--secondary-pink); }
+
+  /* Forms & Buttons */
+  form { display:flex; flex-direction:column; max-width:650px; margin:auto; }
+  form input, form textarea { margin:12px 0; padding:14px; border:1px solid #ccc; border-radius:10px; font-size:1rem; }
+  form button { padding:14px; background: var(--primary-violet); border:none; color:white; font-size:18px; border-radius:10px; cursor:pointer; transition:0.3s; margin-top:10px; }
+  form button:hover { background: var(--secondary-orange); transform:scale(1.05); }
+
+  /* Hobbies */
+  .hobbies { display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; justify-content:center; }
+  .hobby-card { flex:1 1 220px; text-align:center; background: var(--card-light); padding:20px; border-radius:15px; box-shadow:0 6px 15px rgba(0,0,0,0.1); transition:0.3s;}
+  body.dark-mode .hobby-card { background: var(--card-dark);}
+  .hobby-card img { width:100px; height:100px; border-radius:50%; object-fit:cover; margin-bottom:12px; }
+  .hobby-card p { font-size:0.95rem; font-weight:500; }
+
+  /* Contact Links */
+  .contact-links { margin-top:25px; display:flex; justify-content:center; gap:25px; flex-wrap:wrap; }
+  .contact-links a { display:flex; align-items:center; gap:8px; padding:10px 16px; background: var(--primary-teal); color:white; border-radius:10px; text-decoration:none; transition:0.3s; font-size:1rem;}
+  .contact-links a:hover { background: var(--secondary-pink); transform:scale(1.05);}
+
+  /* CTA Section */
+  .cta-section { text-align:center; margin-top:60px; padding:40px; background: var(--primary-violet); color:white; border-radius:20px; }
+  .cta-section h2 { font-size:2rem; margin-bottom:20px; }
+  .cta-section p { font-size:1.1rem; margin-bottom:25px; }
+  .cta-section a { display:inline-block; margin:10px 15px; padding:12px 22px; background:white; color: var(--primary-violet); border-radius:10px; font-weight:bold; text-decoration:none; transition:0.3s; }
+  .cta-section a:hover { background: var(--secondary-orange); color:white; transform:scale(1.05);}
+
+  /* Intro Video */
+  .intro-video { text-align:center; margin:50px 0; }
+  .intro-video video { width:80%; border-radius:20px; border:5px solid var(--primary-violet);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="phv-logo">PHV</div>
+  <nav>
+    <a href="#about">👋 About</a>
+    <a href="#video">🎬 Intro</a>
+    <a href="#journey">My Journey</a>
+    <a href="#skills">🛠️ Skills</a>
+    <a href="#projects">📂 Projects</a>
+    <a href="#experience">💼 Experience</a>
+    <a href="#certifications">📜 Certifications</a>
+    <a href="#activities">⚡ Activities</a>
+    <a href="#hobbies">🏖️ Hobbies</a>
+    <a href="#contact">📬 Contact</a>
+  </nav>
+  <button class="toggle-btn" onclick="toggleMode()">🌙</button>
+</header>
+
+<div class="container">
+  <!-- About Section -->
+  <section id="about" class="about">
+    <img src="your-photo.jpg" alt="Profile Photo" class="profile-pic">
+    <div class="about-text">
+      <h1 style="background: linear-gradient(90deg,#6C63FF,#FF6584);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+          Padala Harika Vani
+        </h1>
+      <h3>AI/ML Enthusiast | Problem Solver | Future Innovator</h3>
+      <p>📌 I’m a passionate B.Tech Computer Science student specializing in Artificial Intelligence & Machine Learning. I love building projects, exploring data-driven solutions, and creating impactful web applications. With skills in Java, Python, SQL, and modern web technologies, I aim to innovate and grow continuously.</p>
+      <div class="socials">
+        <a href="#projects">⬇️ View My Work</a>
+        <a href="your_resume.pdf" target="_blank">📄 View Resume</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro Video -->
+  <section id="video" class="intro-video">
+    <h2 class="subheading">Brief Introduction About Myself</h2>
+    <video controls>
+      <source src="intro-video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- My Journey Section -->
+  <!-- My Journey Section -->
+  <section id="journey">
+    <div class="subheading">🚀 My Journey</div>
+    <div class="infographic" style="display:flex; gap:30px; flex-wrap:wrap;">
+      <div style="flex:1; display:flex; flex-direction:column; gap:20px;">
+        <div class="card">
+          <h4>🎓 Education</h4>
+          <p>B.Tech in Computer Science & Engineering (AI & ML) at Aditya College of Engineering, Surampalem</p>
+        </div>
+        <div class="card">
+          <h4>💡 Passion</h4>
+          <p>Driven by curiosity for AI/ML innovations, hands-on experience in data analytics & software development</p>
+        </div>
+        <div class="card">
+          <h4>🎯 Goals</h4>
+          <p>Seeking opportunities as an AI/ML Engineer and continuously expanding technical expertise</p>
+        </div>
+      </div>
+      <div style="flex:1; display:flex; flex-direction:column; gap:20px;">
+        <div class="card">
+          <h4>📊 Current CGPA</h4>
+          <p>7.6/10</p>
+        </div>
+        <div class="card">
+          <h4>📅 Expected Graduation</h4>
+          <p>2026</p>
+        </div>
+        <div class="card">
+          <h4>🏅 Certifications</h4>
+          <p>5+</p>
+        </div>
+        <div class="card">
+          <h4>🛠️ Projects Completed</h4>
+          <p>5+</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Skills, Projects, Experience, Certifications, Activities, Hobbies, Contact, CTA Sections -->
+  <!-- Apply .subheading class for violet color where needed -->
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="subheading">🛠️ Skills</div>
+    <div class="card-grid">
+      <div class="card">💻 Java, Python, JavaScript</div>
+      <div class="card">🌐 HTML, CSS, JavaScript</div>
+      <div class="card">🗃️ SQL, NoSQL</div>
+      <div class="card">🤖 Machine Learning, Deep Learning, AI</div>
+      <div class="card">📊 Data Analytics, DSA</div>
+      <div class="card">🧠 Problem Solving, Aptitude</div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <div class="subheading">📂 Projects</div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>🤖 AI Chatbot</h3>
+        <p>Enhanced user experience by analyzing feedback from 50+ users.</p>
+        <p><b>Technologies:</b> Python, NLP, Flask</p>
+        <a href="link-to-project.html" target="_blank">View Project</a>
+      </div>
+      <div class="card">
+        <h3>📊 Medical Insurance Cost Prediction</h3>
+        <p>Built ML model using Scikit-learn & Pandas.</p>
+        <p><b>Technologies:</b> Python, Pandas, Scikit-learn, Matplotlib</p>
+        <a href="link-to-project.html" target="_blank">View Project</a>
+      </div>
+      <div class="card">
+        <h3>🌱 CleanTech – Smart Waste Management</h3>
+        <p>AI-powered waste classification reducing landfill waste by 10%.</p>
+        <p><b>Technologies:</b> Python, TensorFlow, Transfer Learning</p>
+        <a href="link-to-project.html" target="_blank">View Project</a>
+      </div>
+      <div class="card">
+        <h3>🐄 Cows and Bulls Game</h3>
+        <p>Python-based console game for logic and problem-solving practice.</p>
+        <p><b>Technologies:</b> Python</p>
+        <a href="link-to-project.html" target="_blank">View Project</a>
+      </div>
+      <div class="card">
+        <h3>🏦 Simple Banking Application</h3>
+        <p>Java-based console application simulating basic banking operations.</p>
+        <p><b>Technologies:</b> Java</p>
+        <a href="link-to-project.html" target="_blank">View Project</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <div class="subheading">💼 Internships & Experience</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>APSSDC – AIML Internship</h3>
+          <p>Developed CleanTech project using transfer learning → 30% landfill waste reduction, 20% recycling efficiency improvement.</p>
+          <a href="#" target="_blank">🔗 View Details</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>Technohacks – Front-End Developer</h3>
+          <p>Created performance reporting template → 80% reduction in prep time, improved UI design.</p>
+          <a href="#" target="_blank">🔗 View Details</a>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-content">
+          <h3>APSSDC – Data Analysis Internship</h3>
+          <p>Performed data preprocessing, visualization, and regression modeling using Python libraries.</p>
+          <a href="#" target="_blank">🔗 View Details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications">
+    <div class="subheading">📜 Certifications</div>
+    <div class="card-grid">
+      <div class="card">☕ Java – NPTEL<br><a href="#" target="_blank">📄 View Certificate</a></div>
+      <div class="card">🐍 Python – Udemy<br><a href="#" target="_blank">📄 View Certificate</a></div>
+      <div class="card">🗃️ SQL – Great Learning<br><a href="#" target="_blank">📄 View Certificate</a></div>
+      <div class="card">🌐 HTML, CSS, JS – Infosys<br><a href="#" target="_blank">📄 View Certificate</a></div>
+      <div class="card">🧠 Deep Learning – Scaler<br><a href="#" target="_blank">📄 View Certificate</a></div>
+      <div class="card">🤖 Prompt Engineering – Coursera<br><a href="#" target="_blank">📄 View Certificate</a></div>
+    </div>
+  </section>
+
+  <!-- Activities -->
+  <section id="activities">
+    <div class="subheading">⚡ Activities</div>
+    <div class="card-grid">
+      <div class="card">🏆 Eurogrip TORQ Challenge & Traya Health Case Study (Unstop)</div>
+      <div class="card">🎓 Google Developers Club Tech Conference | AINCAT Exam</div>
+      <div class="card">⚡ Represented College in Kho-Kho Competition</div>
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section id="hobbies">
+    <div class="subheading"> 🏖️ Hobbies</div>
+    <div class="hobbies">
+      <div class="hobby-card">
+        <img src="meditation.jpg" alt="Meditation">
+        <p>Meditation → I practice meditation, which helps me stay calm, focused, and manage stress effectively.</p>
+      </div>
+      <div class="hobby-card">
+        <img src="sports.jpg" alt="Sports">
+        <p>Sports → I enjoy playing sports, which has improved my teamwork and discipline.</p>
+      </div>
+      <div class="hobby-card">
+        <img src="reading.jpg" alt="Reading">
+        <p>Reading books → I love reading books, especially on technology and self-growth, which helps me broaden my perspective.</p>
+      </div>
+      <div class="hobby-card">
+        <img src="projects.jpg" alt="Project Building">
+        <p>Project building → I like building small projects in my free time, as it allows me to apply new skills and explore creative solutions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="subheading">📬 Contact Me</div>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/harikavani" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/Harika242005" target="_blank">🔗 GitHub</a>
+      <a href="mailto:harikavani24@gmail.com">📧 Email</a>
+    </div>
+  </section>
+
+  <!-- Call-to-Action Section -->
+  <section class="cta-section">
+    <h2>Let's Build Something Amazing Together</h2>
+    <p>Whether it's an innovative AI solution, web application, or data analytics project, I'm ready to contribute to your team's success.</p>
+    <a href="#contact">Start a Conversation</a>
+    <a href="your_resume.pdf" target="_blank">Download Resume</a>
+  </section>
+
+</div>
+
+<footer>
+  © 2025 Padala Harika Vani. All Rights Reserved.
+</footer>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("dark-mode");
+}
+</script>
+
+</body>
+</html>
+
+          
